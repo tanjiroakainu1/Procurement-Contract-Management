@@ -46,9 +46,33 @@ Use the **Quick Access** buttons on the login page for one-click dashboard acces
 npm run build
 ```
 
+## Deploy (Vercel)
+
+This project deploys to Vercel with the Vite SPA + `/api/chat` serverless function (`api/chat.js`).
+
+> **Note:** Do not place `chat.php` in the root `api/` folder — Vercel treats both `chat.js` and `chat.php` as the same `/api/chat` route and the build will fail. The XAMPP/PHP version lives in `xampp/api/chat.php` for local Apache use only.
+
+```bash
+npm run build   # Vercel runs this automatically
+```
+
+## Local XAMPP (optional PHP API)
+
+For external Emerald AI answers on XAMPP, copy the PHP handler into your web root:
+
+```bash
+cp xampp/api/chat.php api/chat.php
+```
+
+Remove `api/chat.php` before pushing to GitHub/Vercel if you add it locally.
+
 ## Project Structure
 
 ```
+api/
+└── chat.js                # Vercel serverless function (production)
+xampp/api/
+└── chat.php               # XAMPP/Apache only (local dev)
 src/
 ├── components/
 │   ├── auth/              # Login layout, quick access, redirect links
