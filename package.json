@@ -3,6 +3,15 @@
   "private": true,
   "version": "1.0.0",
   "author": "Raminder Jangao",
+  "description": "PCMS — Procurement Contract Management System (Emerald Blue Edition)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tanjiroakainu1/Procurement-Contract-Management.git"
+  },
+  "homepage": "https://github.com/tanjiroakainu1/Procurement-Contract-Management#readme",
+  "bugs": {
+    "url": "https://github.com/tanjiroakainu1/Procurement-Contract-Management/issues"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",

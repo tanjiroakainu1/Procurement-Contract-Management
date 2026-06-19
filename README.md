@@ -50,11 +50,41 @@ npm run build
 
 This project deploys to Vercel with the Vite SPA + `/api/chat` serverless function (`api/chat.js`).
 
-> **Note:** Do not place `chat.php` in the root `api/` folder — Vercel treats both `chat.js` and `chat.php` as the same `/api/chat` route and the build will fail. The XAMPP/PHP version lives in `xampp/api/chat.php` for local Apache use only.
+### Quick import link
+
+Open this URL while logged into Vercel (GitHub must be connected):
+
+**https://vercel.com/new/import?repository-url=https://github.com/tanjiroakainu1/Procurement-Contract-Management**
+
+### Recommended settings
+
+| Setting | Value |
+|---------|-------|
+| Framework Preset | **Vite** |
+| Root Directory | `./` |
+| Build Command | `npm run build` |
+| Output Directory | `dist` |
+| Install Command | `npm install` |
+
+### Fix: `gitSource missing required property repoId`
+
+This is a **Vercel ↔ GitHub connection** issue, not a code problem. Do this:
+
+1. **Vercel** → Account Settings → **Git** → connect/reconnect **GitHub**
+2. On GitHub: **Settings → Applications → Vercel** → grant access to `tanjiroakainu1` and the **Procurement-Contract-Management** repo
+3. Go to **vercel.com/new** → pick the repo from the **Import Git Repository** list (do not paste a broken import)
+4. Click **Deploy**
+
+### Alternative: Vercel CLI
 
 ```bash
-npm run build   # Vercel runs this automatically
+npm install -g vercel
+vercel login
+cd /path/to/system10
+vercel --prod
 ```
+
+> **Note:** Do not place `chat.php` in the root `api/` folder — Vercel treats both `chat.js` and `chat.php` as the same `/api/chat` route and the build will fail. The XAMPP/PHP version lives in `xampp/api/chat.php` for local Apache use only.
 
 ## Local XAMPP (optional PHP API)
 
